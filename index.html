@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="سانی دوراهی؛ بازی دوراهی‌های جذاب و حدس لوگو برای همه خانواده">
+<meta name="theme-color" content="#11142b">
+<title>سانی دوراهی | بازی دوراهی و حدس لوگو</title>
+<style>
+:root{--bg:#101329;--panel:#1b2041;--panel2:#252b52;--text:#fff;--muted:#c4c9e8;--a:#ffca58;--b:#8d7cff;--good:#55d6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#34306c 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:24px 18px 10px;text-align:center}.brand{font-size:clamp(34px,8vw,58px);font-weight:900;letter-spacing:-2px;color:var(--a);text-shadow:0 5px 25px #ffca5844}.tag{color:var(--muted);margin:8px 0 0}
+main{width:min(760px,92%);margin:22px auto 50px}.panel{background:#1b2041eF;border:1px solid #ffffff18;border-radius:26px;padding:24px;box-shadow:0 18px 55px #0005}
+h1,h2,h3{margin-top:0} .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:24px}
+.bigchoice{border:0;border-radius:22px;padding:22px 12px;min-height:160px;background:linear-gradient(145deg,#7564ed,#403a9d);color:white;font: bold 23px Tahoma;cursor:pointer;box-shadow:0 10px 24px #0003;transition:.15s}
+.bigchoice:nth-child(2){background:linear-gradient(145deg,#ffbd55,#d96b43)}.bigchoice:active,.option:active{transform:scale(.98)}
+.emoji{display:block;font-size:46px;margin-bottom:12px}.muted{color:var(--muted);line-height:1.9}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.progress{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:13px 0 24px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--a),#ff8e72);transition:width .2s}
+.question{font-size:clamp(20px,4.7vw,27px);line-height:1.9;margin:15px 0 22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{border:1px solid #ffffff24;background:var(--panel2);color:white;border-radius:16px;padding:17px 12px;font: bold 17px Tahoma;cursor:pointer;min-height:65px}.option:hover{border-color:var(--a)}
+.logoarea{background:white;border-radius:22px;min-height:180px;display:flex;align-items:center;justify-content:center;margin:15px 0 20px;padding:25px}.logoarea img{max-width:90%;max-height:115px;object-fit:contain}.logoarea .fallback{color:#222;font-size:42px;font-weight:900}
+button.secondary{border:1px solid #ffffff35;background:transparent;color:white;border-radius:14px;padding:12px 18px;font: bold 15px Tahoma;cursor:pointer;margin-top:18px}
+.feedback{margin-top:16px;padding:13px;border-radius:14px;background:#ffffff12;line-height:1.8}
+.hidden{display:none}.footer{text-align:center;color:#8f96c4;font-size:12px;margin:22px}
+@media(max-width:520px){.panel{padding:18px}.choices{gap:10px}.bigchoice{min-height:145px;font-size:19px}.options{grid-template-columns:1fr}.question{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="brand">☀️ سانی دوراهی</div><p class="tag">دو انتخاب، کلی هیجان! با خانواده بازی کن.</p></header>
+<main>
+<section id="home" class="panel">
+<h2>به سانی دوراهی خوش اومدی!</h2>
+<p class="muted">دوست داری کدوم بازی رو شروع کنی؟</p>
+<div class="choices">
+<button class="bigchoice" onclick="startDilemma()"><span class="emoji">🤔</span>دوراهی‌ها<small style="display:block;font-size:13px;margin-top:10px">انتخاب کن و نتیجه رو ببین</small></button>
+<button class="bigchoice" onclick="startLogo()"><span class="emoji">🏷️</span>حدس لوگو<small style="display:block;font-size:13px;margin-top:10px">لوگو رو بشناس و امتیاز بگیر</small></button>
+</div>
+</section>
+<section id="game" class="panel hidden">
+<div class="topline"><span id="gameName">بازی</span><span id="counter"></span></div>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="gameContent"></div>
+<button class="secondary" onclick="goHome()">← برگشت به صفحه اول</button>
+</section>
+</main>
+<div class="footer">سانی دوراهی • نسخه آزمایشی قابل‌بازی</div>
+<script>
+const dilemmas=[
+["برای یک هفته کدام قدرت رو انتخاب می‌کنی؟","پرواز کردن 🪽","نامرئی شدن 👻"],
+["کدوم سفر رو انتخاب می‌کنی؟","یک ماه در ژاپن 🇯🇵","یک ماه در ایتالیا 🇮🇹"],
+["کدوم هدیه رو می‌خوای؟","یک اتاق پر از لگو 🧱","یک کنسول بازی جدید 🎮"],
+["کدوم حیوان خانگی رو انتخاب می‌کنی؟","یک پنگوئن 🐧","یک روباه 🦊"],
+["کدوم توانایی رو دوست داری؟","صحبت کردن با حیوانات 🐦","فهمیدن همه زبان‌ها 🌍"],
+["کدوم زندگی خیالی جذاب‌تره؟","زندگی در یک قلعه قدیمی 🏰","زندگی در یک خانه روی درخت 🌳"],
+["کدوم رو انتخاب می‌کنی؟","هر روز غذای موردعلاقه‌ات 🍕","هر روز یک ماجراجویی تازه 🧭"],
+["کدوم وسیله رو برای همیشه می‌خوای؟","ماشین پرنده 🚗","زیردریایی شخصی 🚤"],
+["کدوم مسابقه رو می‌بری؟","مسابقه ساخت بزرگ‌ترین قلعه شنی 🏖️","مسابقه ساخت ربات 🤖"],
+["کدوم رو ترجیح می‌دی؟","یک روز در دنیای Minecraft ⛏️","یک روز در دنیای LEGO 🧱"],
+["کدوم قدرت جادویی بهتره؟","تبدیل هر چیزی به شکلات 🍫","تکثیر کردن هر خوراکی 🍩"],
+["کدوم رو انتخاب می‌کنی؟","دیدن آینده یک روز بعد 🔮","برگشتن به یک خاطره خوب 📸"]
+];
+const logos=[
+{brand:"Nike",answers:["Nike","Adidas","Puma","Reebok"],slug:"nike",note:"برند ورزشی نایکی"},
+{brand:"Adidas",answers:["Puma","Adidas","Nike","New Balance"],slug:"adidas",note:"برند ورزشی آدیداس"},
+{brand:"Apple",answers:["Samsung","Microsoft","Apple","Sony"],slug:"apple",note:"شرکت سازنده آیفون"},
+{brand:"McDonald's",answers:["Burger King","KFC","Subway","McDonald's"],slug:"mcdonalds",note:"زنجیره رستوران‌های فست‌فود"},
+{brand:"YouTube",answers:["Netflix","YouTube","TikTok","Twitch"],slug:"youtube",note:"پلتفرم اشتراک‌گذاری ویدیو"},
+{brand:"Spotify",answers:["SoundCloud","Apple Music","Spotify","Deezer"],slug:"spotify",note:"سرویس پخش موسیقی"},
+{brand:"Puma",answers:["Puma","Nike","Fila","Asics"],slug:"puma",note:"برند پوشاک و کفش ورزشی"},
+{brand:"LEGO",answers:["Playmobil","LEGO","Mattel","Hasbro"],slug:"lego",note:"برند اسباب‌بازی‌های ساختنی"},
+{brand:"Netflix",answers:["Disney+","Prime Video","Netflix","HBO"],slug:"netflix",note:"سرویس تماشای فیلم و سریال"},
+{brand:"BMW",answers:["Audi","Mercedes-Benz","Toyota","BMW"],slug:"bmw",note:"شرکت خودروسازی آلمانی"},
+{brand:"Pepsi",answers:["Coca-Cola","Pepsi","Fanta","Sprite"],slug:"pepsi",note:"برند نوشیدنی"},
+{brand:"Instagram",answers:["Snapchat","Facebook","Instagram","Pinterest"],slug:"instagram",note:"شبکه اجتماعی عکس و ویدیو"}
+];
+let mode="",index=0,score=0,answered=false;
+function show(id){document.getElementById("home").classList.toggle("hidden",id!=="home");document.getElementById("game").classList.toggle("hidden",id!=="game")}
+function goHome(){show("home")}
+function setup(name,total){show("game");document.getElementById("gameName").textContent=name;document.getElementById("counter").textContent=`مرحله ۱ از ${total}`;document.getElementById("bar").style.width="0%"}
+function startDilemma(){mode="d";index=0;setup("🤔 دوراهی‌ها",dilemmas.length);renderDilemma()}
+function startLogo(){mode="l";index=0;score=0;setup("🏷️ حدس لوگو",logos.length);renderLogo()}
+function updateProgress(total){document.getElementById("counter").textContent=`مرحله ${index+1} از ${total}`;document.getElementById("bar").style.width=(index/total*100)+"%"}
+function renderDilemma(){answered=false;updateProgress(dilemmas.length);let q=dilemmas[index];document.getElementById("gameContent").innerHTML=`<div class="question">${q[0]}</div><div class="options"><button class="option" onclick="chooseD(0)">${q[1]}</button><button class="option" onclick="chooseD(1)">${q[2]}</button></div><div id="feedback"></div>`}
+function chooseD(n){if(answered)return;answered=true;document.getElementById("feedback").innerHTML=`<div class="feedback">انتخاب تو: <b>${dilemmas[index][n+1]}</b><br>انتخاب جالبی بود! 😄<br><button class="secondary" onclick="nextD()">مرحله بعد ←</button></div>`}
+function nextD(){index++;if(index>=dilemmas.length){document.getElementById("gameContent").innerHTML=`<h2>🎉 آفرین! همه دوراهی‌ها تموم شد.</h2><p class="muted">تو همه ${dilemmas.length} مرحله رو بازی کردی.</p><button class="option" onclick="startDilemma()">دوباره بازی کن</button>`;document.getElementById("counter").textContent="پایان بازی";document.getElementById("bar").style.width="100%";return}renderDilemma()}
+function renderLogo(){answered=false;updateProgress(logos.length);let q=logos[index];let opts=[...q.answers].sort(()=>Math.random()-.5);document.getElementById("gameContent").innerHTML=`<div class="question">این لوگو متعلق به کدوم برنده؟</div><div class="logoarea"><img src="https://cdn.simpleicons.org/${q.slug}" alt="لوگوی ${q.brand}" onerror="this.outerHTML='<span class=\\'fallback\\'>${q.brand}</span>'"></div><div class="options">${opts.map(x=>`<button class="option" onclick="chooseLogo('${x.replace(/'/g,"\\'")}')">${x}</button>`).join("")}</div><div id="feedback"></div><p class="muted" style="font-size:12px">برای نمایش لوگو، اتصال اینترنت لازم است.</p>`}
+function chooseLogo(choice){if(answered)return;answered=true;let q=logos[index],ok=choice===q.brand;if(ok)score++;document.getElementById("feedback").innerHTML=`<div class="feedback">${ok?"✅ آفرین! درست گفتی.":"❌ این بار نه! پاسخ درست: "+q.brand}<br><span class="muted">${q.note}</span><br><button class="secondary" onclick="nextLogo()">سؤال بعدی ←</button></div>`}
+function nextLogo(){index++;if(index>=logos.length){document.getElementById("gameContent").innerHTML=`<h2>🏁 بازی تموم شد!</h2><p class="question">امتیاز تو: ${score} از ${logos.length}</p><p class="muted">${score===logos.length?"عالی بود! همه لوگوها رو شناختی.":"خوب بود! یک بار دیگه امتحان کن."}</p><button class="option" onclick="startLogo()">دوباره بازی کن</button>`;document.getElementById("counter").textContent="پایان بازی";document.getElementById("bar").style.width="100%";return}renderLogo()}
+</script>
+</body></html>
